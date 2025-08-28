@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Monitoring Tenant</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- PERUBAHAN: Menghubungkan ke file CSS baru -->
+  <link rel="stylesheet" href="interaksi.css">
+  
+  <!-- Menghubungkan ke file style.css eksternal -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Style untuk logo pensil yang dipindahkan dari body */
+    .logo-pensil {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #207ae2, #50E3C2); /* Gradasi warna biru ke hijau toska */
+      border-radius: 12px; /* Membuat sudut menjadi tumpul */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative; /* Diperlukan untuk posisi absolut dari pseudo-elements */
+      box-shadow: 0 4px 10px rgba(90, 240, 218, 0.15); /* Bayangan lembut */
+      flex-shrink: 0; /* Mencegah logo menyusut */
+    }
+  </style>
+  <style>
+    /* Style untuk logo plus (+) yang dipindahkan dari body */
+    .logo-plus {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #207ae2, #50E3C2); /* Gradasi warna biru ke hijau toska */
+      border-radius: 13px; /* Membuat sudut menjadi tumpul */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative; /* Diperlukan untuk posisi absolut dari pseudo-elements */
+      box-shadow: 0 4px 10px rgba(90, 240, 218, 0.15); /* Bayangan lembut */
+      flex-shrink: 0; /* Mencegah logo menyusut */
+    }
+
+    /* Membuat tanda tambah (+) menggunakan pseudo-elements */
+    .logo-plus::before,
+    .logo-plus::after {
+      content: '';
+      position: absolute;
+      background-color: white;
+      border-radius: 4px;
+    }
+
+    /* Style untuk garis horizontal dari tanda tambah */
+    .logo-plus::before {
+      width: 25px; /* Lebar garis */
+      height: 6px; /* Ketebalan garis */
+    }
+
+    /* Style untuk garis vertikal dari tanda tambah */
+    .logo-plus::after {
+      width: 6px; /* Ketebalan garis */
+      height: 25px; /* Panjang garis */
+    }
+  </style>
+
+</head>
+
+ <!-- PERUBAHAN: Menambahkan elemen untuk efek kursor -->
+  <div id="cursor-glow"></div>
+<body class="bg-gray-100 text-gray-800 flex flex-col min-h-screen">
+
+  <!-- Header Aplikasi -->
+  <header class="container mx-auto px-4 sm:px-6 lg:px-36 py-4 flex-grow">
+     <div class="bg-white p-3 sm:pr-18 rounded-xl shadow-lg">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center">
+          <!-- Pastikan path ke gambar logo benar -->
+          <img src="safe_n_risk.png" alt="Logo" width="100" height="154">
+          <div>
+            <h1 class="text-sm font-bold text-[#00acc1]">Airport Quality &</h1>
+            <h1 class="text-sm font-bold text-[#A2C239]">Safety Management System.</h1>
+          </div>
+        </div>
+        <!-- Pastikan path ke gambar logo benar -->
+        <img src="injourney-logo.png" alt="Logo InJourney" width="154" height="154">
+      </div>
+    </div>
+  </header>
+  
+<form form id="form-pelaporan">
+  <main class="container mx-auto px-4 sm:px-6 lg:px-36 py-2 sflex-grow">
+    <div class="max-w-5xl mx-auto">
+      <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg space-y-6">
+        <!-- Bagian Data Utama -->
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center space-x-2">
+              <div class="logo-plus"></div>
+              <div>
+                <h2 class="text-2xl font-bold text-gray-900">Laporan Inspeksi Tenant</h2>
+                <p class="text-sm text-gray-500">Monitoring Tenant Bandara Internasional Minangkabau</p>
+              </div>
+            </div>
+            <img src="injourney-logo.png" alt="Logo InJourney Airports" class="h-16 hidden sm:block">
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+            <div>
+              <label class="form-label" for="nama_tenant">Nama Tenant :</label>
+              <input type="text" id="nama_tenant" name="nama_tenant" required placeholder="Contoh: Solaria" class="form-input">
+              <p class="mt-1 text-xs text-gray-500">Masukkan nama pemilik atau tenant.</p>
+            </div>
+            <div>
+                <label class="form-label" for="tanggal_pemeriksaan">Tanggal Pengujian :</label>
+                <div class="relative">
+                  <input type="date" id="tanggal_pemeriksaan" name="tanggal_pemeriksaan" required class="form-input pr-10">
+                  <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none"><svg class="h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" /></svg></div>
+                  <p class="mt-1 text-xs text-gray-500">Masukkan tanggal pemeriksaan.</p>
+                </div>
+            </div>
+            <div class="md:col-span-2">
+              <label style="position: relative; top: -15px;" class="block text-sm font-medium text-gray-700 text-center">Jenis Tenant :</label>
+              <div class="flex justify-center space-x-4 custom-radio" >
+                <!-- Nilai (value) diubah agar sesuai dengan JS, label tetap sama -->
+                <div><input type="radio" id="tenant-basah" name="jenis" value="Motorized" required><label for="tenant-basah">Tenant Basah</label></div>
+                <div><input type="radio" id="tenant-kering" name="jenis" value="Non-Motorized" required><label for="tenant-kering">Tenant Kering</label></div>
+              </div>
+               <p style="position: relative; top: 8px;" class="mt-1 text-xs text-gray-500 text-center">Pilih kategori jenis tenant untuk menampilkan detail item.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+         <!-- Bagian Indikator Pemeriksaan -->
+  <main class="container mx-auto px-4 sm:px-6 lg:px-36 py-2 flex-grow">
+    <div class="max-w-5xl mx-auto">
+      <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg space-y-6">
+        <div class="pt-6">
+          <div class="flex items-center mb-4 space-x-2">
+            <div class="logo-pensil">
+            <svg class="h-8 w-8 text-blue-500" fill="#38AED2" viewBox="0 0 24 24" stroke="white">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+            </div>
+            <div>
+                <h2 class="text-xl font-bold text-gray-900">Elemen Pemeriksaan</h2>
+                <p class="text-gray-600">Pilih jenis tenant untuk menampilkan detail.</p>
+            </div>
+          </div>
+          <div id="indicator-cards-container" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 py-4"></div>
+          <div id="subjek-container" class="space-y-6 pt-6 border-t border-gray-200"></div>
+        </div>
+      </div>
+      </div>
+    </main>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-36 py-2 flex-grow">
+    <div class="max-w-5xl mx-auto">
+      <div class="bg-white p-6 sm:p-8 rounded-xl shadow-lg space-y-6">
+        <!-- Bagian Tanda Tangan (BARU) -->
+        <div class="pt-6 border-t border-gray-200">
+            <div class="flex items-center space-x-2">
+               <div class="logo-pensil">
+                <svg class="h-9 w-9 " fill="white" viewBox="0 0 24 24" stroke="#38AED2" stroke-width="-4">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.5L15.232 5.232z" />
+                </svg>
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">Tanda Tangan Penanggung Jawab</h2>
+                    <p class="text-gray-600">masukkan tanda tangan pada area di bawah ini.</p>
+                </div>
+            </div>
+            <div class="relative w-full mt-4">
+                <canvas id="signature-pad" class="w-full h-48 bg-gray-50"></canvas>
+                <span id="placeholder-text" class="absolute inset-0 flex items-center justify-center text-gray-400 pointer-events-none">
+                    Area Tanda Tangan
+                </span>
+            </div>
+            
+            <div class="flex justify-end gap-3 mt-4">
+                <button id="clear-signature-button" type="button" class="btn-primary h-10 w-29" style="background-color: #f87171; color: white;" webkit-appearance: none; -moz-appearance: none; appearance: none;"> 
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="mr-2 inline-block" viewBox="0 0 16 16"><path d="M5.5 5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5v1h-5V5zm-1-2a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3V3zM3.5 6v8a.5.5 0 0 0 .5.5h8a.5.5 0 0 0 .5-.5V6H3.5z"/></svg>
+                    Hapus 
+                   <span class="btn-loader hidden"></span>
+                </button>
+            </div>
+            <!-- TAMBAHKAN BLOK DI BAWAH INI -->
+            <div class="mt-4">
+                <label class="form-label" for="nama_penanda_tangan">Nama Penanda Tangan:</label>
+                <input type="text" id="nama_penanda_tangan" name="nama_penanda_tangan" required placeholder="Masukkan nama lengkap Anda" class="form-input">
+            </div>
+            <!-- Input tersembunyi untuk menyimpan data gambar tanda tangan -->
+            <input type="hidden" id="signature-data" name="signature_data">
+        </div>
+
+
+        <!-- Tombol Aksi -->
+        <div class="pt-6 border-t border-gray-200">
+          <div class="flex justify-end">
+            <button type="submit" id="submit-button" class="btn-primary">
+              <span class="btn-text">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="mr-2 inline-block" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/></svg>
+                Tambah Laporan
+              </span>
+              <span class="btn-loader hidden"></span>
+            </button>
+          </div>
+        </div>
+    </div>
+  </main>
+</form>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div id="notification-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 hidden">
+      <div id="notification-card" class="bg-white rounded-lg shadow-xl p-8 max-w-sm w-full text-center transform transition-all">
+          <div class="success-icon mx-auto mb-4">
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">Berhasil!</h3>
+          <!-- PERUBAHAN: Menambahkan ID pada elemen <p> -->
+          <p id="notification-message" class="text-gray-600 mb-6">Laporan Anda telah berhasil ditambahkan.</p>
+          <button id="close-notification" class="btn-primary w-full">Tutup</button>
+      </div>
+  </div>
+
+  <footer class="bg-white border-t border-gray-100 mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="text-center">
+          <p class="text-gray-600 text-sm">© 2025 Sistem Pelaporan Tenant Bandara Internasional Minangkabau. All rights reserved. Fardhan Zikri & Dervio Rahmatdianto </p>
+        </div>
+      </div>
+    </footer>
+
+
+  <!-- PERUBAHAN: Menambahkan elemen notifikasi "Toast" di akhir body -->
+<div id="toast-notification">
+  <div class="toast-icon">✅</div>
+  <span id="toast-message">Laporan berhasil ditambahkan!</span>
+</div>
+
+
+  <!-- PENTING: Library untuk kompresi gambar -->
+  <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
+  
+  <!-- PENTING: Urutan script, data.js harus dimuat sebelum script.js -->
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+  
